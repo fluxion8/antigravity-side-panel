@@ -1,0 +1,49 @@
+{
+  "manifest_version": 3,
+  "name": "Antigravity Side Panel",
+  "short_name": "Antigravity",
+  "version": "1.0.0",
+  "description": "ChatGPT tarzı yan panel: bilgisayarınızdaki Antigravity hesabıyla sohbet edin, model seçin ve ajanın sekmelerinizi kontrol etmesine izin verin.",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAoi+Fd2uXHgB2srQs3Y/iFwI9PSGe3vF4UqtPHE52AL1XXNS2BOhGLEw3kP4OcDjGFNK45VveH0OT3fStiSnKeQwQ9JPWXBXrvUBBZ0O+ycMrANOS/dXxVHrwu+2B3ZkIoxWLxdX5mjbtbIcvB+XJATlMmAaeyAKX6EOZ2yk+0IFEHQyzembn7Rh6AASC8kr4C5iQM6Wf+RvDpHtmRXuHg6BNMF57f2Viobc4bWEuG0EugprTyeAPyUw31Uvz635gFLqwdQbYMMfdIZBuMAO/wrLl0m2ja98N1fNumjGgH5tRvANDhYL7uhkF6lVSzTWGv4ypsgmqmIzPmHKQDz6PmwIDAQAB",
+  "minimum_chrome_version": "116",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_title": "Antigravity'yi aç",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png"
+    }
+  },
+  "side_panel": {
+    "default_path": "sidepanel/sidepanel.html"
+  },
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "permissions": [
+    "sidePanel",
+    "nativeMessaging",
+    "tabs",
+    "scripting",
+    "storage",
+    "contextMenus"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "commands": {
+    "_execute_action": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+Y",
+        "mac": "Command+Shift+Y"
+      },
+      "description": "Antigravity yan panelini aç"
+    }
+  }
+}

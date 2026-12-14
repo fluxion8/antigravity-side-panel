@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Antigravity</title>
+  <link rel="stylesheet" href="sidepanel.css">
+</head>
+<body>
+  <div id="app">
+    <!-- Header -->
+    <header class="topbar">
+      <button class="icon-btn" id="btn-history" title="Sohbet geçmişi">
+        <svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+      </button>
+      <div class="title-wrap">
+        <div class="session-title" id="session-title">Antigravity</div>
+        <div class="context-meter hidden" id="context-meter" title="Bağlam kullanımı"><div class="bar"><span id="context-fill"></span></div></div>
+      </div>
+      <button class="icon-btn" id="btn-new" title="Yeni sohbet">
+        <svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+      </button>
+      <button class="account-chip" id="btn-account" title="Hesap">
+        <span class="avatar" id="account-avatar">?</span>
+      </button>
+    </header>
+
+    <!-- Messages -->
+    <main id="scroll">
+      <div id="messages"></div>
+      <section id="empty" class="empty">
+        <div class="logo">✦</div>
+        <h1>Size nasıl yardımcı olabilirim?</h1>
+        <p class="sub" id="empty-sub">Antigravity hesabınızla bağlanılıyor…</p>
+        <div class="suggestions">
+          <button data-prompt="Bu sayfayı kısaca özetle.">📄 Bu sayfayı özetle</button>
+          <button data-prompt="Bu sayfadaki en önemli 5 bilgiyi madde madde çıkar.">✨ Önemli noktaları çıkar</button>
+          <button data-prompt="Bu sayfadaki formu benim için doldurmama yardım et. Önce hangi alanlar olduğunu söyle.">📝 Form doldurmaya yardım et</button>
+          <button data-prompt="Açık sekmelerimi listele ve konularına göre grupla.">🗂️ Sekmelerimi düzenle</button>
+        </div>
+      </section>
+      <button id="scroll-down" class="scroll-down hidden" title="En alta git">↓</button>
+    </main>
+
+    <!-- Composer -->
+    <footer class="composer-wrap">
+      <div id="slash-menu" class="slash-menu hidden"></div>
+      <div class="composer" id="composer">
+        <div class="attachments" id="attachments"></div>
+        <div class="context-chip hidden" id="context-chip" title="Mesajla birlikte aktif sekme bilgisi gönderilir">
+          <img id="context-favicon" alt="">
+          <span id="context-title"></span>
+          <button id="context-toggle" title="Sekme bağlamını aç/kapat">✕</button>
+        </div>
+        <textarea id="input" rows="1" placeholder="Antigravity'ye mesaj gönder…  ( / komutlar)"></textarea>
+        <div class="composer-bar">
+          <div class="selectors" id="selectors"></div>
+          <div class="actions">
+            <button class="icon-btn small" id="btn-attach" title="Görsel ekle">
+              <svg viewBox="0 0 24 24"><path d="m21.4 11.1-9.2 9.2a6 6 0 0 1-8.5-8.5l9.2-9.2a4 4 0 0 1 5.7 5.7l-9.2 9.2a2 2 0 0 1-2.8-2.8l8.5-8.5"/></svg>
+            </button>
+            <input type="file" id="file-input" accept="image/*" multiple hidden>
+            <button class="send-btn" id="btn-send" title="Gönder (Enter)" disabled>
+              <svg class="i-send" viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+              <svg class="i-stop" viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="1.5"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+      <div class="footnote" id="footnote">Antigravity hata yapabilir. Önemli bilgileri kontrol edin.</div>
+    </footer>
+
+    <!-- History drawer -->
+    <aside id="drawer" class="drawer">
+      <div class="drawer-head">
+        <span>Sohbetler</span>
+        <button class="icon-btn small" id="btn-close-drawer" title="Kapat">✕</button>
+      </div>
+      <button class="drawer-new" id="btn-drawer-new">＋ Yeni sohbet</button>
+      <input class="drawer-search" id="history-search" placeholder="Sohbetlerde ara…">
+      <label class="drawer-toggle"><input type="checkbox" id="history-all"> Tüm Antigravity sohbetlerini göster</label>
+      <div id="history-list" class="history-list"></div>
+    </aside>
+    <div id="drawer-backdrop" class="backdrop hidden"></div>
+
+    <!-- Account / settings popover -->
+    <div id="account-pop" class="popover hidden">
+      <div class="acc-head">
+        <span class="avatar big" id="acc-avatar">?</span>
+        <div>
+          <div class="acc-email" id="acc-email">—</div>
+          <div class="acc-status" id="acc-status">Kontrol ediliyor…</div>
+        </div>
+      </div>
+      <div id="acc-usage" class="acc-usage"></div>
+      <button class="btn hidden" id="btn-login">Google ile giriş yap (agy login)</button>
+      <div class="sep"></div>
+      <div class="settings">
+        <label class="row"><input type="checkbox" id="set-autoapprove"> Tarayıcı araçlarını otomatik onayla</label>
+        <label class="row"><input type="checkbox" id="set-context"> Aktif sekme bilgisini mesaja ekle</label>
+        <label class="col">Çalışma klasörü (ajanın dosya/terminal işlemleri için)
+          <input type="text" id="set-cwd" placeholder="~/.gemini/antigravity-sidepanel/workspace">
+        </label>
+        <label class="col">Ek sistem talimatı
+          <textarea id="set-instructions" rows="2" placeholder="Örn: Her zaman Türkçe ve kısa cevap ver."></textarea>
+        </label>
+        <div class="row-btns">
+          <button class="btn ghost" id="btn-refresh-account">Hesabı yenile</button>
+          <button class="btn ghost" id="btn-restart">Ajanı yeniden başlat</button>
+        </div>
+      </div>
+      <div class="acc-foot" id="acc-foot"></div>
+    </div>
+
+    <!-- Setup screen (native host missing) -->
+    <div id="setup" class="setup hidden">
+      <div class="logo">✦</div>
+      <h2>Kurulum gerekli</h2>
+      <p>Uzantının bilgisayarınızdaki <b>Antigravity CLI (agy)</b> ile konuşabilmesi için yerel köprüyü bir kez kurmanız gerekiyor.</p>
+      <ol>
+        <li>Terminal açın ve proje klasörüne gidin.</li>
+        <li>Şunu çalıştırın: <code>./install.sh</code></li>
+        <li>Chrome'u kapatıp açın veya bu paneli yeniden açın.</li>
+      </ol>
+      <p class="muted">Uzantı kimliği: <code id="ext-id"></code></p>
+      <pre class="err" id="setup-error"></pre>
+      <button class="btn" id="btn-retry">Tekrar dene</button>
+    </div>
+  </div>
+  <script type="module" src="sidepanel.js"></script>
+</body>
+</html>
